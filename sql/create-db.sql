@@ -1,0 +1,1 @@
+create database if not exist user_api character set utf8mb4 collate utf8mb4_hungarian_ci
