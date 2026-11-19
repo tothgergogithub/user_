@@ -1,0 +1,25 @@
+const bcrypt = require('bcrypt');
+const { sequelize, User } = require('../models');
+
+const users = [
+    { name: 'Admin', email: 'admin@example.com', password: 'admin123', role: 'admin' },
+    { name: 'Teszt Elek', email: 'teszt@example.com', password: 'teszt123', role: 'user' }
+];
+
+(async () => {
+    try {
+        await sequelize.sync();
+        for (const u of users) {
+            const hash = await bcrypt.hash(u.password, 10);
+            const [user, created] = await User.findOrCreate({
+                where: { email: u.email },
+                defaults: { ...u, password: hash }
+            });
+           
+        }
+    } catch (err) {
+        console.error('Seed hiba:', err);
+    } finally {
+        await sequelize.close();
+    }
+})();

@@ -1,3 +1,5 @@
 1. réteg: projekt váza: könyvtárak létrehozása, csomagok letöltése, git-github-gitignore,
 .env
 2. réteg: adatbázis létrehozása (xampp), config/index.js db/sequeilize.js
+3. réteg: model(User model), db:sync, db:seed
+
