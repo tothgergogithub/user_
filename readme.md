@@ -2,4 +2,5 @@
 .env
 2. réteg: adatbázis létrehozása (xampp), config/index.js db/sequeilize.js
 3. réteg: model(User model), db:sync, db:seed
+4. réteg: repository + teszt user.repository.js + node teszt parancs
 
