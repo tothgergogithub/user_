@@ -4,4 +4,11 @@
 3. réteg: model(User model), db:sync, db:seed
 4. réteg: repository + teszt user.repository.js + node teszt parancs
 5. réteg: service réteg: utils -> AppError, service -> repo függvényhívások.
+6. réteg: controller réteg: service hívások definiálása, json response
+7. réteg: routes, app.js, server.js 
+
+8. réteg: hibakezelő mw
+
+9. réteg: auth
+
 

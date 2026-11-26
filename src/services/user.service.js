@@ -2,7 +2,7 @@ const bcrypt = require('bcrypt');
 const userRepository=require('../repositories/user.repository')
 const AppError = require('../utils/AppError');
 const { application } = require('express');
-const { use } = require('react');
+
 const SALT_ROUND = 10;
 
 const pick = (obj, keys) => Object.fromEntries(keys.filter((k)=> obj [k] !== undefined).map((k)=>[k, obj[k]]));
@@ -14,6 +14,7 @@ module.exports = {
     async getById(id){
         const user = await userRepository.findById(id);
         if(!user) throw new AppError('Felhasználó nem található', 404);
+        return user
     },
 
     async create({name, email, password, role}){
