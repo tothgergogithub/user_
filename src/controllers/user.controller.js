@@ -1,5 +1,5 @@
 const { update, remove } = require('../repositories/user.repository');
-const userService = require('../services/user.service');
+const userService = require('../services/user.services');
 module.exports = {
     list: async (req, res)=>{
         res.json(await userService.getAll());

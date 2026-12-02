@@ -2,7 +2,7 @@ const becrypt=require('bcrypt');
 const jwt=require('jsonwebtoken');
 const config = require('../config');
 const userRepository = require('../repositories/user.repository');
-const userService = require('../services/user.service');
+const userService = require('./user.services');
 const Apperror = require('../utils/AppError');
 const singToken = (user)=>
     jwt.sign({id:user.id, role: user.role}, config.jwt.secret, {expiresIn: config.jwt.expiresIn})
@@ -18,7 +18,7 @@ async login({email, password}){
     if(!user || !await becrypt.compare(password, user.password)){
         throw new Apperror('Hibás e-mail vagy jelszó! ', 400);
     }
-    const {password: _, ...safeUser} = user.toJSON
+    const {password: _, ...safeUser} = user.toJSON();
     return{user: safeUser, token: singToken(user)};
 },
 verifyToken(token){
