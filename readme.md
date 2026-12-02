@@ -9,6 +9,6 @@
 
 8. réteg: hibakezelő mw
 
-9. réteg: auth
+9. réteg: auth, autor
 
 
