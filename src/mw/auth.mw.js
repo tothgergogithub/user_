@@ -5,7 +5,7 @@ function authenticate(req, res, next) {
     const [type, token] = (req.headers?.authorization || '').split(' ');
 
     if (type !== 'Bearer' || !token) {
-        return next(new AppError('Bejelentkezés szükséges!', 401));
+        return next(new AppError('érvénytelen token!', 401));
     }
 
     try {

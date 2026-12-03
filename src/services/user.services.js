@@ -29,7 +29,7 @@ module.exports = {
     async update(id, data, currentUser){
         const isAdmin = currentUser.role === 'admin';
         if(!isAdmin && currentUser.id !== Number(id)) throw new AppError('Nincs jogosultágod!', 403);
-        const changes = pick(data, isAdmin ? ['name', 'email', 'password', role] :  ['name', 'email', 'password']);
+        const changes = pick(data, isAdmin ? ['name', 'email', 'password', 'role'] :  ['name', 'email', 'password']);
         if(changes.email){
             const existing = await userRepository.findByEmail(changes.email);
             if(existing && existing.id !== Number(id)) throw new AppError('Ez az email már foglalt', 409);

@@ -1,4 +1,11 @@
 const sequelize = require('../db/sequelize');
 const User = require('./user.model');
-//későbbieken, más projektben : táblakapcsolatok ide kerülnek.
-module.exports = {sequelize, User};
+const Role = require('./role.model');
+const UserRole = require('./userRole.model');
+
+
+
+User.belongsToMany(Role, {through: UserRole, foreignKey: 'userId', otherKey:'roleId', as: 'roles'})
+Role.belongsToMany(User, {through: UserRole, foreignKey: 'roleId', otherKey:'userId', as: 'users'})
+
+module.exports = {sequelize, User, Role, UserRole};
